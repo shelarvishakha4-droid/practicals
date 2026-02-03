@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+    <title>Student Details with Nested Controller</title>
+
+    <!-- AngularJS CDN -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <!-- External JS -->
+    <script src="controller.js"></script>
+</head>
+
+<body>
+
+<h2>AngularJS Controllers – Practical</h2>
+
+<!-- 1. Student Details Controller -->
+<div ng-controller="StudentCtrl">
+    <h3>1. Student Details</h3>
+    <p><b>Name:</b> {{ student.name }}</p>
+    <p><b>Roll No:</b> {{ student.roll }}</p>
+    <p><b>Marks:</b> {{ student.marks }}</p>
+</div>
+
+<hr>
+
+<!-- 2. Nested Controllers -->
+<div ng-controller="ParentCtrl">
+    <h3>2. Parent Controller</h3>
+    <p>Student Name: {{ name }}</p>
+
+    <div ng-controller="ChildCtrl">
+        <h4>Child Controller</h4>
+        <p>Student Name (Inherited): {{ name }}</p>
+        <p>Marks: {{ marks }}</p>
+    </div>
+</div>
+
+</body>
+</html>
